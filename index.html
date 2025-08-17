@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Halaman Web Animasi</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      margin: 0;
+      padding: 20px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      background: linear-gradient(to right, #4CAF50, #8BC34A);
+      animation: changeBackground 20s linear infinite;
+    }
+
+    #slotbar {
+      width: 80%;
+      max-width: 800px;
+      padding: 20px;
+      text-align: center;
+      margin-bottom: 30px;
+      background-color: rgba(255, 255, 255, 0.8);
+      border-radius: 10px;
+      box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100px;
+    }
+
+    #welcome-text {
+      opacity: 0;
+      animation: fadeIn 1s ease-in-out forwards;
+    }
+
+    @keyframes fadeIn {
+      0% { opacity: 0; transform: translateY(20px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .app-container {
+      width: 80%;
+      max-width: 800px;
+      padding: 30px;
+      border: 1px solid #ccc;
+      border-radius: 20px;
+      box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+      margin-bottom: 30px;
+      background-color: rgba(255, 255, 255, 0.8);
+      overflow: hidden;
+    }
+
+    button {
+      background-color: #2196F3;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: background-color 0.3s ease, box-shadow 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    button::before, button::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 0;
+      height: 0;
+      background-color: rgba(255, 255, 255, 0.2);
+      border-radius: 50%;
+      z-index: -1;
+      transition: width 0.3s ease, height 0.3s ease;
+    }
+
+    button:hover::before {
+      width: 120%;
+      height: 120%;
+    }
+
+    button:hover::after {
+      width: 150%;
+      height: 150%;
+      background-color: rgba(255, 255, 255, 0.4);
+    }
+
+    button:active {
+      background-color: #1976D2;
+      box-shadow: inset 2px 2px 5px rgba(0, 0, 0, 0.2);
+    }
+
+    @keyframes changeBackground {
+      0% { background: linear-gradient(to right, #4CAF50, #8BC34A); }
+      25% { background: linear-gradient(to right, #2196F3, #3F51B5); }
+      50% { background: linear-gradient(to right, #FF9800, #FFC107); }
+      75% { background: linear-gradient(to right, #F44336, #E91E63); }
+      100% { background: linear-gradient(to right, #4CAF50, #8BC34A); }
+    }
+  </style>
+</head>
+<body>
+  <div id="slotbar">
+    <span id="welcome-text">Selamat Datang!</span>
+  </div>
+  <div id="app"></div>
+
+  <script>
+    // Data aplikasi (dulu dari config.js)
+    const appConfig = [
+  {
+    title: "UpAi",
+    version: "1.0.0",
+    size: "1.14",
+    bantuan: "https://wa.me/62882022896749",
+    namebantuan: "AltUisGo",
+    downloadLink: "https://www.mediafire.com/file/d9nyc9he5nimpp3/UpAi.zip/file",
+    note: "Filtur = dsmenu / YouTube, TikTok, YTMP3, YTMP4, CapCut, Instagram | Bug = Belum Ketahui | Fix = Belum Ketahui"
+  }
+];
+
+    // Generate konten dari config
+    const appContainer = document.getElementById('app');
+
+    appConfig.forEach(app => {
+      const appDiv = document.createElement('div');
+      appDiv.classList.add('app-container');
+
+      appDiv.innerHTML = `
+  <h2>${app.title}</h2>
+  <p>Version = ${app.version}<br>MB = ${app.size}</p>
+  <p>Note = ${app.note}</p>
+  <a href="${app.bantuan}"
+  bantuan>
+  <button>bantuan ${app.namebantuan}
+  <a href="${app.downloadLink}" download>
+    <button>Download ${app.title}</button>
+  </a>
+`;
+
+      appContainer.appendChild(appDiv);
+    });
+  </script>
+</body>
+  </html>
